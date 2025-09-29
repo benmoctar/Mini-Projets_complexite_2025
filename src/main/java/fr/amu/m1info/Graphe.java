@@ -5,13 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
-public class RandomGenerators{
-
-    /**
-     * Classe simple pour représenter un graphe non orienté sans boucles.
-     * On utilise une matrice d’adjacence : aretes[u][v] = true si l’arête (u, v) existe.
-     */
-    public static class Graphe {
+    public class Graphe {
         public final int nbSommets;
         public final boolean[][] aretes;
         public final int[] sommetsPresqueClique; // sous-ensemble choisi pour la presque-clique
@@ -34,12 +28,7 @@ public class RandomGenerators{
                 System.out.println();
             }
         }
-    }
 
-    /**
-     * Génère un graphe aléatoire G(n, p).
-     * Chaque arête (u, v) est présente avec probabilité p, indépendamment.
-     */
     public static Graphe genererGrapheAleatoire(int nbSommets, double probaArete, Random hasard) {
         boolean[][] aretes = new boolean[nbSommets][nbSommets];
 
@@ -55,10 +44,6 @@ public class RandomGenerators{
         return new Graphe(nbSommets, aretes, null);
     }
 
-    /**
-     * Génère un graphe G(n, p), puis force l’existence d’une presque-clique
-     * de taille k dans un sous-ensemble de sommets choisi aléatoirement.
-     */
     public static Graphe genererGrapheAvecPresqueClique(int nbSommets, double probaArete, int k, Random hasard) {
         Graphe graphe = genererGrapheAleatoire(nbSommets, probaArete, hasard);
 
@@ -104,20 +89,14 @@ public class RandomGenerators{
             graphe.aretes[u][v] = true;
             graphe.aretes[v][u] = true;
         }
-
         return new Graphe(nbSommets, graphe.aretes, choisis);
     }
 
-    /**
-     * Vérifie si un sous-ensemble de sommets forme une presque-clique.
-     */
     public static boolean estPresqueClique(Graphe graphe, int[] sommets) {
         int k = sommets.length;
         if (k <= 1) return true;
-
         int nbAretesExistantes = 0;
         int nbAretesPossibles = k * (k - 1) / 2;
-
         for (int i = 0; i < k; i++) {
             for (int j = i + 1; j < k; j++) {
                 if (graphe.aretes[sommets[i]][sommets[j]]) {
@@ -125,7 +104,6 @@ public class RandomGenerators{
                 }
             }
         }
-
         return nbAretesExistantes >= nbAretesPossibles - 1;
     }
 }
