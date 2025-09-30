@@ -5,12 +5,12 @@ import java.util.Random;
 
 public class GrapheTest {
 
-    Random hasard = new Random(42);
-    int nbSommets = 10;
+    Random rand = new Random(42);
+    int nbSommets = 10, tailleClique = 5;
     double probaArete = 0.7;
-    int tailleClique = 5;
 
-    Graphe grapheAleatoire = Graphe.genererGrapheAleatoire(nbSommets, probaArete, hasard);
+    Graphe grapheAleatoire = Graphe.genererGrapheAleatoire(nbSommets, probaArete, rand);
+    Graphe grapheAvecPresqueClique = Graphe.genererGrapheAvecPresqueClique(nbSommets, probaArete,5, rand);
 
     @Test
     public void testPresqueCliqueMaximale(){}
