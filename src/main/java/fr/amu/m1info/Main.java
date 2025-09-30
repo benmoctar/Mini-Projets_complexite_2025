@@ -11,7 +11,7 @@ public class Main {
     public static void main(String [] args) {
         Random hasard = new Random(42);
         int nbSommets = 10;
-        double probaArete = 0.7;
+        double probaArete = 0.;
         int tailleClique = 5;
 
         System.out.println("=== Graphe G(n,p) ===");
@@ -29,5 +29,6 @@ public class Main {
         System.out.println();
 
         System.out.println("Vérification : " + VerificationPresqueClique.estPresqueClique(grapheAvecClique, grapheAvecClique.sommetsPresqueClique));
+        System.out.println("Trouver une presque-clique maximale : " + Arrays.toString(PresqueCliqueMaximale.trouverPresqueCliqueMaximale(grapheAleatoire, new Random(6))));
     }
 }
