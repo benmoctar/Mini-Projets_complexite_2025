@@ -214,6 +214,19 @@ public class Sudoku2Sat {
             System.out.println("       java Sudoku2Sat --benchmark <fichier_grilles>");
             return;
         }
+        if (args.length == 1 && args[0].equals("--test-negative")) {
+            String grilleInvalide = "111111111" + ".".repeat(72); // trop de '1' dans la première ligne
+            char[] grid = parseGrid(grilleInvalide);
+            List<int[]> clauses = clausesForSudoku(grid, false);
+            int numVars = N * N * N;
+
+            File cnf = File.createTempFile("unsat", ".cnf");
+            writeDimacs(clauses, numVars, cnf.getAbsolutePath());
+            List<Integer> model = runMinisat(cnf.getAbsolutePath());
+            System.out.println(model == null ? "UNSAT (grille invalide détectée)" : "SAT (erreur)");
+            cnf.delete();
+            return;
+        }
 
         String gridStr = args[0];
         boolean solve = Arrays.asList(args).contains("--solve");
@@ -246,16 +259,3 @@ public class Sudoku2Sat {
         }
     }
 }
-
-/*
-
-if (args.length < 1) {
-            System.out.println("Usage : java Sudoku2Sat <grille81> [--solve] [--consecutive]");
-            System.out.println("       java Sudoku2Sat --benchmark <fichier_grilles>");
-            return;
-        }
-
-        String gridStr = args[0];
-        boolean solve = Arrays.asList(args).contains("--solve");
-        boolean consecutive = Arrays.asList(args).contains("--consecutive");
- */
