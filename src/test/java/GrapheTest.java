@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 public class GrapheTest {
 
-    Random rand = new Random(42);
+    Random rand = new Random();
     int nbSommets = 10;
     double probaArete = 0.7;
     int tailleClique = 5;
