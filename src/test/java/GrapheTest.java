@@ -44,4 +44,23 @@ public class GrapheTest {
         boolean estPresqueClique = VerificationPresqueClique.estPresqueClique(grapheAvecPresqueClique, grapheAvecPresqueClique.sommetsPresqueClique);
         assertTrue(estPresqueClique, "Le sous-ensemble généré devrait être une presque-clique");
     }
+    @Test
+    public void testPresqueCliqueCompromis() {
+        int nbDemarrages = 10;
+
+        int[] presqueClique = PresqueCliqueCompromis.trouverPresqueCliqueCompromis(
+                grapheAvecPresqueClique, nbDemarrages, rand);
+        assertNotNull(presqueClique, "La presque-clique trouvée ne doit pas être nulle");
+        assertTrue(presqueClique.length > 0, "Il doit contenir au moins un sommet");
+        boolean estValide = VerificationPresqueClique.estPresqueClique(grapheAvecPresqueClique, presqueClique);
+        assertTrue(estValide, "L'ensemble renvoyé doit être une presque-clique valide");
+
+        // Vérifie que la taille est raisonnable (doit être >= à celle de la clique injectée)
+        assertTrue(presqueClique.length >= tailleClique - 1,
+                "La presque-clique trouvée doit être au moins proche de la taille de la clique forcée");
+        System.out.println("Presque-clique (compromis) trouvée : " +
+                java.util.Arrays.toString(presqueClique) +
+                " (taille = " + presqueClique.length + ")");
+    }
+
 }
