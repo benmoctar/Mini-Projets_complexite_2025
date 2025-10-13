@@ -1,28 +1,47 @@
-import fr.amu.m1info.Graphe;
+import fr.amu.m1info.*;
+
 import org.junit.jupiter.api.Test;
+import java.util.*;
+import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.Random;
-
+/**
+ * Tests unitaires pour la recherche de presque-cliques
+ */
 public class GrapheTest {
 
     Random rand = new Random(42);
-    int nbSommets = 10, tailleClique = 5;
+    int nbSommets = 10;
     double probaArete = 0.7;
+    int tailleClique = 5;
 
     Graphe grapheAleatoire = Graphe.genererGrapheAleatoire(nbSommets, probaArete, rand);
-    Graphe grapheAvecPresqueClique = Graphe.genererGrapheAvecPresqueClique(nbSommets, probaArete,5, rand);
+    Graphe grapheAvecPresqueClique = Graphe.genererGrapheAvecPresqueClique(nbSommets, probaArete, tailleClique, rand);
+
+    /** Vérifie que l’algorithme de presque-clique maximale renvoie bien un ensemble valide */
+    @Test
+    public void testPresqueCliqueMaximale() {
+        int [] pc = PresqueCliqueMaximale.trouverPresqueCliqueMaximale(grapheAleatoire, rand);
+        assertNotNull(pc, "La presque-clique maximale ne doit pas être nulle");
+        assertTrue(VerificationPresqueClique.estPresqueClique(grapheAleatoire, pc),
+                "L'ensemble renvoyé doit être une presque-clique valide");
+        System.out.println("Presque-clique maximale trouvée : " + pc + " (taille = " + pc.length + ")");
+    }
+
+    /** Vérifie que l’algorithme de presque-clique maximum renvoie bien la plus grande presque-clique */
+    @Test
+    public void testPresqueCliqueMaximum() {
+        int [] pc = PresqueCliqueMaximum.trouverPresqueCliqueMaximum(grapheAvecPresqueClique);
+        assertNotNull(pc, "La presque-clique maximum ne doit pas être nulle");
+        assertTrue(VerificationPresqueClique.estPresqueClique(grapheAvecPresqueClique, pc),
+                "Le résultat doit être une presque-clique valide");
+        assertTrue(pc.length >= tailleClique,
+                "La presque-clique trouvée doit être d'au moins la taille de la clique forcée");
+        System.out.println("Presque-clique maximum trouvée : " + pc + " (taille = " + pc.length + ")");
+    }
 
     @Test
-    public void testPresqueCliqueMaximale(){}
-
-    @Test
-    public void testPresqueCliqueMaximum(){}
-
-    @Test
-    public void testTrouverPresqueClique() {}
-
-    @Test
-    public void TestVerificationPresqueClique(){}
-
-
+    public void TestVerificationPresqueClique() {
+        boolean estPresqueClique = VerificationPresqueClique.estPresqueClique(grapheAvecPresqueClique, grapheAvecPresqueClique.sommetsPresqueClique);
+        assertTrue(estPresqueClique, "Le sous-ensemble généré devrait être une presque-clique");
+    }
 }
