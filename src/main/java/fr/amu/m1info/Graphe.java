@@ -1,11 +1,8 @@
 package fr.amu.m1info;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
-    public class Graphe {
+public class Graphe {
         public final int nbSommets;
         public final boolean[][] aretes;
         public final int[] sommetsPresqueClique; // sous-ensemble choisi pour la presque-clique
@@ -28,6 +25,19 @@ import java.util.Random;
                 System.out.println();
             }
         }
+    public Set<genererFichierDimacs.Arete> getEnsembleAretes() {
+        Set<genererFichierDimacs.Arete> ensembleAretes = new HashSet<>();
+        for (int u = 0; u < nbSommets; u++) {
+            for (int v = u + 1; v < nbSommets; v++) {
+                if (aretes[u][v]) {
+                    ensembleAretes.add(new genererFichierDimacs.Arete(u, v));
+                }
+            }
+        }
+        return ensembleAretes;
+    }
+
+
 
     public static Graphe genererGrapheAleatoire(int nbSommets, double probaArete, Random hasard) {
         boolean[][] aretes = new boolean[nbSommets][nbSommets];
@@ -91,7 +101,42 @@ import java.util.Random;
         }
         return new Graphe(nbSommets, graphe.aretes, choisis);
     }
+/*
 
+    List<int[]> aretesdejaPresentes = new ArrayList<>();
+    int nbAretesExistantes = k * (k - 1) / 2;
+    int nbAretesPossibles = k * (k - 1) / 2;
+
+        for (int i = 0; i < k; i++) {
+        for (int j = i + 1; j < k; j++) {
+            int u = choisis[i];
+            int v = choisis[j];
+            aretesdejaPresentes.add(new int[]{u, v});
+
+        }
+    }
+
+    int nbArestesCherches = nbAretesExistantes-1 ;
+
+    // On ajoute des arêtes jusqu’à ce qu’il n’en manque qu’au plus une
+    int nbAEnlever = nbManquantes - 1;
+        Collections.shuffle(aretesManquantes, hasard);
+
+        for (int i = 0; i < nbAAjouter && i < aretesManquantes.size(); i++) {
+        int u = aretesManquantes.get(i)[0];
+        int v = aretesManquantes.get(i)[1];
+        graphe.aretes[u][v] = true;
+        graphe.aretes[v][u] = true;
+    }
+        return new Graphe(nbSommets, graphe.aretes, choisis);
+}
+
+
+
+
+
+
+    */
     public static boolean estPresqueClique(Graphe graphe, int[] sommets) {
         int k = sommets.length;
         if (k <= 1) return true;

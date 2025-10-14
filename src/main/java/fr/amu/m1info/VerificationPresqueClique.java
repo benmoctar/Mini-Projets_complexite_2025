@@ -1,18 +1,9 @@
 package fr.amu.m1info;
 
 public class VerificationPresqueClique {
-    /**
-     * Vérifie si un sous-ensemble de sommets forme une presque-clique.
-     *
-     * @param graphe graphe d’entrée (avec matrice d’adjacence)
-     * @param sommetsSousEnsemble liste des sommets X à vérifier
-     * @return true si X est une presque-clique, false sinon
-     */
     public static boolean estPresqueClique(Graphe graphe, int[] sommetsSousEnsemble) {
         int k = sommetsSousEnsemble.length;
-
-        if (k <= 1) return true; // trivialement presque-clique
-
+        if (k <= 1) return true;
         int nbAretesExistantes = 0;
         int nbAretesPossibles = k * (k - 1) / 2;
 
@@ -25,7 +16,6 @@ public class VerificationPresqueClique {
                 }
             }
         }
-
         return nbAretesExistantes >= nbAretesPossibles - 1;
     }
 

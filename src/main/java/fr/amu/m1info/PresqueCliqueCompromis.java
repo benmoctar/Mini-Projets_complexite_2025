@@ -15,12 +15,10 @@ public class PresqueCliqueCompromis {
         int[] meilleureClique = new int[0];
 
         for (int d = 0; d < nbDemarrages; d++) {
-            // Point de départ : un sommet aléatoire
             int sommetInitial = hasard.nextInt(n);
             List<Integer> clique = new ArrayList<>();
             clique.add(sommetInitial);
 
-            // Agrandissement glouton (comme Q3)
             boolean progression = true;
             while (progression) {
                 progression = false;
@@ -37,7 +35,6 @@ public class PresqueCliqueCompromis {
                 }
             }
 
-            // Amélioration locale : swap (enlever 1, ajouter 2, etc.)
             boolean amelioration = true;
             while (amelioration) {
                 amelioration = false;
@@ -57,13 +54,10 @@ public class PresqueCliqueCompromis {
                     if (amelioration) break;
                 }
             }
-
-            // Mise à jour du meilleur
             if (clique.size() > meilleureClique.length) {
                 meilleureClique = clique.stream().mapToInt(Integer::intValue).toArray();
             }
         }
-
         return meilleureClique;
     }
 }
