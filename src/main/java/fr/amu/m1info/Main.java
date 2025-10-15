@@ -13,17 +13,16 @@ public class Main {
         int nbSommets = 10;
         double probaArete = 0.8;
         int taillePresqueClique = 6;
-        int [] tabDeSommets = new int[]{1, 0, 8, 4, 9};
 
         System.out.println("=== Graphe G(n,p) ===");
         Graphe grapheAleatoire = Graphe.genererGrapheAleatoire(nbSommets, probaArete, hasard);
-        //grapheAleatoire.afficherMatriceAdjacence();
+        grapheAleatoire.afficherMatriceAdjacence();
 
         System.out.println("\n=== Graphe G(n,p) avec presque-clique de taille " + taillePresqueClique + " ===");
         Graphe grapheAvecPresqueClique = Graphe.genererGrapheAvecPresqueClique(nbSommets, probaArete, taillePresqueClique, hasard);
-        //grapheAvecPresqueClique.afficherMatriceAdjacence();
+        grapheAvecPresqueClique.afficherMatriceAdjacence();
 
-        /*System.out.print("Sommets de la presque-clique : ");
+        System.out.print("Sommets de la presque-clique : ");
         for (int sommet : grapheAvecPresqueClique.sommetsPresqueClique) {
             System.out.print(sommet + " ");
         }
