@@ -16,7 +16,6 @@ public class TriDeuxTiers {
             return;
         }
 
-
         if (taille == 2) {
             comparaisons++;
             if (arr[debut] > arr[debut + 1]) {
@@ -25,17 +24,13 @@ public class TriDeuxTiers {
             return;
         }
 
-        // Calcul des deux tiers (arrondi vers le haut pour être sûr)
         int deuxTiers = debut + (int)Math.ceil(2.0 * taille / 3.0);
         int unTiers = debut + (int)Math.ceil(taille / 3.0);
 
-        // (a) Trier les premiers 2/3
         triDeuxTiers(arr, debut, deuxTiers);
 
-        // (b) Trier les derniers 2/3
         triDeuxTiers(arr, unTiers, fin);
 
-        // (c) Trier les premiers 2/3 à nouveau
         triDeuxTiers(arr, debut, deuxTiers);
     }
 
@@ -59,7 +54,6 @@ public class TriDeuxTiers {
         return true;
     }
 
-
     public static int[] genererTableauAleatoire(int taille, int max) {
         Random rand = new Random();
         int[] arr = new int[taille];
@@ -77,9 +71,6 @@ public class TriDeuxTiers {
         return fin - debut;
     }
 
-    /**
-     * Tests expérimentaux
-     */
     public static void testsExperimentaux() {
         System.out.println("=== Tests Expérimentaux du Tri Deux-Tiers ===\n");
         System.out.println("Taille\tTemps(ms)\tComparaisons\tTrié?");
@@ -96,7 +87,6 @@ public class TriDeuxTiers {
                     taille, temps / 1_000_000.0, comparaisons, trie ? "Oui" : "Non");
         }
 
-        // Données pour graphique
         System.out.println("\n=== Données pour graphique (format CSV) ===");
         System.out.println("Taille,Temps_ms");
 
@@ -107,9 +97,6 @@ public class TriDeuxTiers {
         }
     }
 
-    /**
-     * Tests de validation
-     */
     public static void testsValidation() {
         System.out.println("\n=== Tests de Validation ===\n");
 
