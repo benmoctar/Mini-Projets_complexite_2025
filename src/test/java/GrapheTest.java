@@ -4,9 +4,6 @@ import org.junit.jupiter.api.Test;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Tests unitaires pour la recherche de presque-cliques
- */
 public class GrapheTest {
 
     Random rand = new Random();
@@ -17,7 +14,6 @@ public class GrapheTest {
     Graphe grapheAleatoire = Graphe.genererGrapheAleatoire(nbSommets, probaArete, rand);
     Graphe grapheAvecPresqueClique = Graphe.genererGrapheAvecPresqueClique(nbSommets, probaArete, tailleClique, rand);
 
-    /** Vérifie que l’algorithme de presque-clique maximale renvoie bien un ensemble valide */
     @Test
     public void testPresqueCliqueMaximale() {
         int [] pc = PresqueCliqueMaximale.trouverPresqueCliqueMaximale(grapheAleatoire, rand);

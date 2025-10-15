@@ -143,6 +143,6 @@ public class genererFichierDimacs {
     public static void main(String[] args) throws IOException {
         Graphe grapheAleatoire = Graphe.genererGrapheAleatoire(10, 0.8, new Random());
 
-        genererFichierDIMACS(10, grapheAleatoire.getEnsembleAretes(), 8, "presqueClique_exemple.cnf");
+        genererFichierDIMACS(grapheAleatoire.nbSommets, grapheAleatoire.getEnsembleAretes(), 8, "presqueClique_exemple.cnf");
     }
 }
