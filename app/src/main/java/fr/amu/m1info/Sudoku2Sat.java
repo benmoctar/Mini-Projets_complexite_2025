@@ -1,16 +1,20 @@
+package fr.amu.m1info;
+
 import java.io.*;
 import java.util.*;
+import fr.amu.m1info.BenchmarkChart;
+
 
 public class Sudoku2Sat {
 
-    static final int N = 9;
-    static final int BLOCK = 3;
+    public static final int N = 9;
+    public static final int BLOCK = 3;
 
-    static int varnum(int i, int j, int k) {
+    public static int varnum(int i, int j, int k) {
         return (i - 1) * N * N + (j - 1) * N + k;
     }
 
-    static char[] parseGrid(String s) {
+    public static char[] parseGrid(String s) {
         s = s.trim();
         if (s.length() != N * N) throw new IllegalArgumentException("Grille doit avoir 81 caractères");
         for (char c : s.toCharArray()) {
@@ -20,7 +24,7 @@ public class Sudoku2Sat {
         return s.toCharArray();
     }
 
-    static List<int[]> clausesForSudoku(char[] grid, boolean consecutive) {
+    public static List<int[]> clausesForSudoku(char[] grid, boolean consecutive) {
         List<int[]> clauses = new ArrayList<>();
 
         // Contraintes classiques (1 à 9)
@@ -111,7 +115,7 @@ public class Sudoku2Sat {
         return clauses;
     }
 
-    static void writeDimacs(List<int[]> clauses, int numVars, String outFile) throws IOException {
+    public static void writeDimacs(List<int[]> clauses, int numVars, String outFile) throws IOException {
         try (PrintWriter pw = new PrintWriter(new FileWriter(outFile))) {
             pw.println("p cnf " + numVars + " " + clauses.size());
             for (int[] cl : clauses) {
@@ -121,7 +125,7 @@ public class Sudoku2Sat {
         }
     }
 
-    static List<Integer> runMinisat(String cnfFile) throws IOException, InterruptedException {
+    public static List<Integer> runMinisat(String cnfFile) throws IOException, InterruptedException {
         File tmpOut = File.createTempFile("minisat_out", ".txt");
         Process p = new ProcessBuilder("minisat", cnfFile, tmpOut.getAbsolutePath()).redirectErrorStream(true).start();
         p.waitFor();
@@ -142,7 +146,7 @@ public class Sudoku2Sat {
         return model;
     }
 
-    static int[][] modelToGrid(List<Integer> model) {
+    public static int[][] modelToGrid(List<Integer> model) {
         int[][] grid = new int[N][N];
         for (int lit : model) {
             if (lit > 0) {
@@ -157,7 +161,7 @@ public class Sudoku2Sat {
         return grid;
     }
 
-    static void printGrid(int[][] grid) {
+    public static void printGrid(int[][] grid) {
         for (int i = 0; i < N; i++) {
             for (int j = 0; j < N; j++) {
                 System.out.print(grid[i][j] == 0 ? "." : grid[i][j]);
@@ -170,9 +174,15 @@ public class Sudoku2Sat {
         }
     }
 
-    static void benchmark(String filename) {
+    public static void benchmark(String filename) throws IOException{
         int count = 0, total = 0;
-        try (BufferedReader br = new BufferedReader(new FileReader(filename))) {
+        List<Double> times = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(filename));
+             PrintWriter pw = new PrintWriter(new FileWriter("benchmark_result.csv"))) {
+
+            pw.println("grille,temps,resolue"); // en-tête CSV
+
             String line;
             while ((line = br.readLine()) != null) {
                 total++;
@@ -186,28 +196,38 @@ public class Sudoku2Sat {
                     List<Integer> model = runMinisat(cnf.getAbsolutePath());
                     long end = System.nanoTime();
                     double seconds = (end - start) / 1e9;
+                    times.add(seconds);
 
-                    System.out.printf("Grille %d : %.3f sec\n", total, seconds);
+                    boolean solved = (model != null && seconds < 1.0);
+                    pw.printf("%d,%.3f,%s%n", total, seconds, solved ? "1" : "0");
 
-                    if (seconds < 1.0) count++;
+                    if (solved) count++;
                     cnf.delete();
+
+                    System.out.printf("Grille %d : %.3f sec%n", total, seconds);
 
                 } catch (Exception e) {
                     System.out.println("Erreur sur la grille " + total + " : " + e.getMessage());
                 }
             }
-        } catch (IOException e) {
-            System.out.println("Erreur de lecture du fichier : " + e.getMessage());
-            return;
-        }
-        System.out.printf("Résultat du benchmark : %d grilles résolues en < 1s sur %d%n", count, total);
-    }
 
+            System.out.printf("Résultat : %d grilles < 1s sur %d%n", count, total);
+            System.out.println("Résultats enregistrés dans benchmark_result.csv");
+            try {
+                BenchmarkChart.generateChart("benchmark_result.csv", "benchmark_result.png");
+            } catch (IOException e) {
+                System.out.println("Erreur lors de la génération du graphique : " + e.getMessage());
+            }
+        }
+    }
     public static void main(String[] args) throws Exception {
         if (args.length == 2 && args[0].equals("--benchmark")) {
             benchmark(args[1]);
             return;
         }
+
+        BenchmarkChart.main(new String[] { "benchmark_result.csv" });
+
 
         if (args.length < 1) {
             System.out.println("Usage : java Sudoku2Sat <grille81> [--solve] [--consecutive]");

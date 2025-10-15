@@ -16,13 +16,17 @@ repositories {
 }
 
 dependencies {
-    // Use JUnit Jupiter for testing.
-    testImplementation libs.junit.jupiter
+    // JUnit Jupiter for testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.0'
 
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // Guava library
+    implementation 'com.google.guava:guava:32.1.2-jre'
 
-    // This dependency is used by the application.
-    implementation libs.guava
+    // JFreeChart for chart generation
+    implementation 'org.jfree:jfreechart:1.5.4'
+    implementation 'org.jfree:jcommon:1.0.24'
+
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -34,7 +38,7 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = 'org.example.App'
+    mainClass = 'fr.amu.m1info.Sudoku2Sat'
 }
 
 tasks.named('test') {
